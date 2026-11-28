@@ -1,0 +1,14 @@
+.toast {
+	display:inline;
+	position:sticky;
+	bottom:0;
+	animation-name:toastAnimation;
+	animation-duration:2s;
+	animation-direction:alternate;
+	size:150%;
+}
+
+@keyframes toastAnimation {
+	from {opacity:0; left:-50;}
+	to {opacity:1; left:0;}
+}

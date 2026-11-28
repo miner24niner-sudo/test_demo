@@ -3,6 +3,7 @@
 //(I'm going to need to find a new server to run this on....)
 
 //TO USE:
+////run accompanying limewire.css file for toasts to actually work (it literally only adds two things....)
 ////Set sessionStorage variables in a separate JavaScript document:
 //////current-audio: Set to the filepath of the song you want to play
 //////play-music (boolean): Set to true when playing music, set to false when not
@@ -37,7 +38,6 @@ if (window.sessionStorage.getItem('current-audio') === null) {
 
 const audioFilePath = window.sessionStorage.getItem('current-audio')
 const currentAudio = new Audio(audioFilePath)
-let singleUsePlaybackFix = true
 window.sessionStorage.setItem('toast-data', "Flower Man - Toby Fox") //see above comment about being bugged
 
 //Play music if play-music = true, from the place the music was left off on (default = 0)
@@ -94,17 +94,33 @@ function showMusicToast() {
 	window.removeEventListener("storage-set", showMusicToast)
 	window.sessionStorage.setItem('current-toast', window.sessionStorage.getItem('toast-data'))
 	console.log(window.sessionStorage.getItem('current-toast'))
+
+	let musicToast = document.createElement('img')
+	document.body.appendChild(musicToast)
+	musicToast.src = "./assets/toast.png"
+	musicToast.classList.add = "toast"
 }
 
 //If document has not been interacted with
 if (navigator.userActivation.hasBeenActive === false && window.sessionStorage.getItem('play-music') === "true") {
 	console.log(window.sessionStorage.getItem('current-toast'))
 	document.addEventListener("click", redoMusicToast) //maybe change this later, just used for testing currently unless I like it
+
+	// let musicToast = document.createElement('img')
+	// document.body.appendChild(musicToast)
+	// musicToast.src = "./assets/exclam.png"
+	// musicToast.classList.add = "toast"
 }
 }
 
 function redoMusicToast() {
-		window.sessionStorage.setItem('music-state', 0) //...maybe change this later?
+		const audioState = currentAudio.currentTime
+		window.sessionStorage.setItem('music-state', audioState) //...maybe change this later?
 		window.sessionStorage.setItem('play-music', true)
 		document.removeEventListener("click", redoMusicToast)
 }
+
+	let musicToast = document.createElement('img')
+	document.body.appendChild(musicToast)
+	musicToast.src = "./assets/toast.png"
+	musicToast.classList.add = "toast"
