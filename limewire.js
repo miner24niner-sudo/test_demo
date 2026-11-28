@@ -4,7 +4,7 @@
 
 //TO USE:
 ////run accompanying limewire.css file for toasts to actually work (it literally only adds two things....)
-////Set sessionStorage variables in a separate JavaScript document:
+////Set sessionStorage variables in a separate JavaScript document (once I figure out how to actually fix the bug: github.com/miner24niner-sudo/test_demo/issues/2): 
 //////current-audio: Set to the filepath of the song you want to play
 //////play-music (boolean): Set to true when playing music, set to false when not
 //////toast-data: Set to the toast you want to show up when playing music
@@ -13,7 +13,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 ////MUSIC PLAYBACK LOGIC
-//Set storage and variables, along with a custom event (which may or may not work in Firefox)
+//Set storage and variables, along with a custom event (which may or may not work in Firefox: github.com/miner24niner-sudo/test_demo/issues/3)
 const setSessionItem = window.sessionStorage.setItem
 
 sessionStorage.setItem = function(key, value) {
