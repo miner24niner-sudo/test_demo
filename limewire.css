@@ -1,14 +1,150 @@
 .toast {
-	display:inline;
-	position:sticky;
-	bottom:0;
-	animation-name:toastAnimation;
-	animation-duration:2s;
-	animation-direction:alternate;
-	size:150%;
+	position:absolute;
+	max-width:10%;
+	max-height:10%;
+	left:0.25vw;
+	animation-name:toastPopup;
+	animation-duration:4.25s;
 }
 
-@keyframes toastAnimation {
-	from {opacity:0; left:-50;}
-	to {opacity:1; left:0;}
+@keyframes toastPopup {
+	0% {
+		bottom:0%;
+		opacity:0;
+		display:inline;
+	}
+	25% {
+		bottom:2%;
+		opacity:1;
+	}
+	70% {
+		bottom:2%;
+		opacity:1;
+	}
+	100% {
+		bottom:0%;
+		opacity:0;
+	}
+}
+
+.toast-text {
+	opacity:0;
+	color:#00beef;
+	position:absolute;
+	font-size:32px;
+	left:6vw;
+	bottom:1.5vh;
+	animation-name:toastTextPopup;
+	animation-delay:0.5s;
+	animation-duration:4.5s;
+}
+
+@keyframes toastTextPopup {
+	0% {
+		opacity:0;
+		left:4vw;
+		color:#00beef;
+	}
+	35% {
+		opacity:1;
+		left:6vw;
+		color:#b1ebfc;
+	}
+	65% {
+		opacity:1;
+		left:6vw;
+		color:#00beef;
+	}
+	100% {
+		opacity:0;
+		left:4vw;
+	}
+}
+
+@media screen and (max-width:1500px) {
+	.toast-text {
+		left:8vw;
+	}
+
+	@keyframes toastTextPopup {
+	0% {
+		opacity:0;
+		left:6vw;
+		color:#00beef;
+	}
+	35% {
+		opacity:1;
+		left:8vw;
+		color:#b1ebfc;
+	}
+	65% {
+		opacity:1;
+		left:8vw;
+		color:#00beef;
+	}
+	100% {
+		opacity:0;
+		left:6vw;
+	}
+}
+}
+
+@media screen and (max-width:1150px) {
+	.toast-text {
+		left:10vw;
+	}
+	@keyframes toastTextPopup {
+	0% {
+		opacity:0;
+		left:8vw;
+		color:#00beef;
+	}
+	35% {
+		opacity:1;
+		left:10vw;
+		color:#b1ebfc;
+	}
+	65% {
+		opacity:1;
+		left:10vw;
+		color:#00beef;
+	}
+	100% {
+		opacity:0;
+		left:8vw;
+	}
+}
+}
+
+@media screen and (max-width:900px) {
+	.toast-text {
+		left:11vw;
+	}
+	@keyframes toastTextPopup {
+	0% {
+		opacity:0;
+		left:9vw;
+		color:#00beef;
+	}
+	35% {
+		opacity:1;
+		left:11vw;
+		color:#b1ebfc;
+	}
+	65% {
+		opacity:1;
+		left:11vw;
+		color:#00beef;
+	}
+	100% {
+		opacity:0;
+		left:9vw;
+	}
+}
+}
+
+@media screen and (max-width:750px) {
+	.toast-text {
+		bottom:0.5vh;
+	}
 }

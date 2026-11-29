@@ -95,10 +95,24 @@ function showMusicToast() {
 	window.sessionStorage.setItem('current-toast', window.sessionStorage.getItem('toast-data'))
 	console.log(window.sessionStorage.getItem('current-toast'))
 
-	let musicToast = document.createElement('img')
-	document.body.appendChild(musicToast)
-	musicToast.src = "./assets/toast.png"
-	musicToast.classList.add = "toast"
+	const toastImg = document.body.appendChild(document.createElement("img"))
+	toastImg.src = "./assets/toast.png"
+	toastImg.classList.add("toast")
+
+	const toastText = document.body.appendChild(document.createElement("p"))
+	toastText.classList.add("toast-text")
+	toastText.textContent = window.sessionStorage.getItem('current-toast')
+
+	toastImg.addEventListener("animationend", removeToastImg)
+	function removeToastImg() {
+		toastImg.remove();
+	}
+
+	toastText.addEventListener("animationend", removeToastText)
+	function removeToastText() {
+		toastText.remove();
+	}
+
 }
 
 //If document has not been interacted with
@@ -106,10 +120,24 @@ if (navigator.userActivation.hasBeenActive === false && window.sessionStorage.ge
 	console.log(window.sessionStorage.getItem('current-toast'))
 	document.addEventListener("click", redoMusicToast) //maybe change this later, just used for testing currently unless I like it
 
-	// let musicToast = document.createElement('img')
-	// document.body.appendChild(musicToast)
-	// musicToast.src = "./assets/exclam.png"
-	// musicToast.classList.add = "toast"
+	const toastImg = document.body.appendChild(document.createElement("img"))
+	toastImg.src = "./assets/exclam.png"
+	toastImg.classList.add("toast")
+
+	const toastText = document.body.appendChild(document.createElement("p"))
+	toastText.classList.add("toast-text")
+	toastText.textContent = window.sessionStorage.getItem('current-toast')
+
+	toastImg.addEventListener("animationend", removeToastImg)
+	function removeToastImg() {
+		toastImg.remove();
+	}
+
+	toastText.addEventListener("animationend", removeToastText)
+	function removeToastText() {
+		toastText.remove();
+	}
+
 }
 }
 
@@ -119,8 +147,3 @@ function redoMusicToast() {
 		window.sessionStorage.setItem('play-music', true)
 		document.removeEventListener("click", redoMusicToast)
 }
-
-	let musicToast = document.createElement('img')
-	document.body.appendChild(musicToast)
-	musicToast.src = "./assets/toast.png"
-	musicToast.classList.add = "toast"
