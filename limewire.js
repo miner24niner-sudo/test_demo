@@ -95,6 +95,14 @@ function showMusicToast() {
 	window.sessionStorage.setItem('current-toast', window.sessionStorage.getItem('toast-data'))
 	console.log(window.sessionStorage.getItem('current-toast'))
 
+	const removalImg = document.querySelector(".toast")
+	const removalText = document.querySelector(".toast-text")
+
+	if (removalText !== null) {
+			removalImg.classList.add("remove-toast")
+			removalText.classList.add("remove-toast-text")
+	}
+
 	const toastImg = document.body.appendChild(document.createElement("img"))
 	toastImg.src = "./assets/toast.png"
 	toastImg.classList.add("toast")

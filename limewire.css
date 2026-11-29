@@ -148,3 +148,11 @@
 		bottom:0.5vh;
 	}
 }
+
+.remove-toast {
+	animation-duration:0.8s;
+}
+
+.remove-toast-text {
+	animation-duration:0.75s;
+}
