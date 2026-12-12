@@ -1,12 +1,11 @@
 const button = document.querySelector("button")
 if (button !== null) {
+window.sessionStorage.setItem('current-audio', "./snd/flowerman.ogg") 
+window.sessionStorage.setItem('toast-data', "Flower Man - Toby Fox")
 button.addEventListener("click", (event) => {
-	if (window.sessionStorage.getItem('play-music') === "false") { 
-		window.sessionStorage.setItem('play-music', true)
-		//currently bugged, don't rely on only main.js to set 'current-audio' or 'toast-data' until the bug is fixed
-		window.sessionStorage.setItem('current-audio', "./snd/flowerman.ogg") 
-		window.sessionStorage.setItem('toast-data', "Flower Man - Toby Fox")
+	if (window.sessionStorage.getItem('play-music') === "false") {  
 		currentAudio.currentTime = 0 //comment out if not wanted
+		window.sessionStorage.setItem('play-music', true)
 	}
 	else if (window.sessionStorage.getItem('play-music') === "true") {
 		window.sessionStorage.setItem('play-music', false)

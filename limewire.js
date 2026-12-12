@@ -32,18 +32,14 @@ if (window.sessionStorage.getItem('play-music') === null) {
 	window.sessionStorage.setItem('play-music', false)
 }
 
-if (window.sessionStorage.getItem('current-audio') === null) {
-	window.sessionStorage.setItem('current-audio', "./snd/flowerman.ogg") //this is bugged if you try and comment it out and move it to main.js
-}
-
 const audioFilePath = window.sessionStorage.getItem('current-audio')
 const currentAudio = new Audio(audioFilePath)
-window.sessionStorage.setItem('toast-data', "Flower Man - Toby Fox") //see above comment about being bugged
 
 //Play music if play-music = true, from the place the music was left off on (default = 0)
 window.addEventListener("storage-set", (event) => {
 	if (sessionStorage.getItem('play-music') === "true") {
 		let songTime = window.sessionStorage.getItem('music-state')
+		console.log(window.sessionStorage.getItem('current-audio'))
 
 		currentAudio.currentTime = songTime
 		currentAudio.play()
@@ -75,6 +71,16 @@ window.addEventListener('beforeunload', (event) => {
 	const audioState = currentAudio.currentTime 
 	window.sessionStorage.setItem('music-state', String(audioState))
 });
+
+//Temporary fix for Firefox working.... ironically, this doesn't work that well....
+if (navigator.userAgent.indexOf("Firefox") != -1) {
+	const audioButton = document.querySelector(".button")
+	button.addEventListener("click", (event) => {
+		currentAudio.currentTime = window.sessionStorage.getItem('music-state')
+		currentAudio.play()
+		showMusicToast()
+	})
+ }
 
 
 ////MUSIC TOAST LOGIC
