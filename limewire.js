@@ -10,23 +10,15 @@
 //////toast-data: Set to the toast you want to show up when playing music
 //////music-state and current-toast: Ignore, limewire.js will deal with this automatically. If not, there's a serious problem.
 
+//ok so it seems that there are even MORE bugs to setting stuff! I'll write them here so I can deal with them later
+//Setting currentTime to 0 in main.js no longer works. Oh the irony.
+//sessionStorage variables are very particular about when they can be set. No idea what those specifications are.
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 ////MUSIC PLAYBACK LOGIC
-//Set storage and variables, along with a custom event (which may or may not work in Firefox: github.com/miner24niner-sudo/test_demo/issues/3)
-const setSessionItem = window.sessionStorage.setItem
 
-sessionStorage.setItem = function(key, value) {
-	setSessionItem.call(sessionStorage, key, value)
-
-	window.dispatchEvent(new CustomEvent('storage-set', {
-		detail: {
-			key: key,
-			newValue: value,
-			type: "set"
-		}
-	}))
-}
+let musicPlayed = false
 
 if (window.sessionStorage.getItem('play-music') === null) {
 	window.sessionStorage.setItem('play-music', false)
@@ -35,34 +27,32 @@ if (window.sessionStorage.getItem('play-music') === null) {
 const audioFilePath = window.sessionStorage.getItem('current-audio')
 const currentAudio = new Audio(audioFilePath)
 
-//Play music if play-music = true, from the place the music was left off on (default = 0)
-window.addEventListener("storage-set", (event) => {
-	if (sessionStorage.getItem('play-music') === "true") {
+//Play music if play-music === true, from the place the music was left off on (default = 0)
+document.addEventListener("click", (event) => {
+	if (sessionStorage.getItem('play-music') === "true" && musicPlayed === false) {
 		let songTime = window.sessionStorage.getItem('music-state')
 		console.log(window.sessionStorage.getItem('current-audio'))
 
 		currentAudio.currentTime = songTime
 		currentAudio.play()
 		currentAudio.loop = true
+		musicPlayed = true
 	}
 	if (sessionStorage.getItem('play-music') === "false") {
 		currentAudio.pause()
+		musicPlayed = false
 	}
 });
 
-//this eventListener might be unnecessary, since it's only checking for things on the same tab and not on different ones
-window.addEventListener("storage", (event) => {
-	if (sessionStorage.getItem('play-music') === "true") {
-		let songTime = window.sessionStorage.getItem('music-state')
-		currentAudio.load()
-		currentAudio.currentTime = songTime
-		currentAudio.play()
-		currentAudio.loop = true
-	}
-	if (sessionStorage.getItem('play-music') === "false") {
-		currentAudio.pause()
-	}
-});
+if (sessionStorage.getItem('play-music') === "true" && musicPlayed === false) {
+	let songTime = window.sessionStorage.getItem('music-state')
+	console.log(window.sessionStorage.getItem('current-audio'))
+
+	currentAudio.currentTime = songTime
+	currentAudio.play()
+	currentAudio.loop = true
+ musicPlayed = true
+}
 
 //Save the time of the song when window is about to be unloaded so it can be accessed and used
 window.addEventListener('beforeunload', (event) => {
@@ -72,22 +62,11 @@ window.addEventListener('beforeunload', (event) => {
 	window.sessionStorage.setItem('music-state', String(audioState))
 });
 
-//Temporary fix for Firefox working.... ironically, this doesn't work that well....
-if (navigator.userAgent.indexOf("Firefox") != -1) {
-	const audioButton = document.querySelector(".button")
-	button.addEventListener("click", (event) => {
-		currentAudio.currentTime = window.sessionStorage.getItem('music-state')
-		currentAudio.play()
-		showMusicToast()
-	})
- }
-
-
 ////MUSIC TOAST LOGIC
 
 window.sessionStorage.setItem('current-toast', "Interact with the document first!")
 
-window.addEventListener("storage-set", showMusicToast)
+window.addEventListener("click", showMusicToast)
 
 if (navigator.userActivation.hasBeenActive === false && window.sessionStorage.getItem('play-music') === "true") {
 	showMusicToast() //kinda redundant but it works lol
@@ -96,8 +75,13 @@ if (navigator.userActivation.hasBeenActive === false && window.sessionStorage.ge
 function showMusicToast() {
 
 //If document is actually interacted with...
-	if (navigator.userActivation.hasBeenActive === true && window.sessionStorage.getItem('play-music') === "true") {
-	window.removeEventListener("storage-set", showMusicToast)
+	if (navigator.userActivation.hasBeenActive === true && window.sessionStorage.getItem('play-music') === "true" && window.sessionStorage.getItem('music-state') <= 0.05) { //and the winner for "The Longest Line Award" goes to....
+	
+	//Also on another topic if the musicToast doesn't load check the music-state being less than 0.05. I tried and added some leeway so it would load properly, but some computers may be too slow. 
+	//If the music toast loads at the wrong time, check the same line....
+	//Basically, a lot of stuff related to the music toast hinges on this line working properly. Is this a good idea? Who knows?
+	
+	window.removeEventListener("click", showMusicToast)
 	window.sessionStorage.setItem('current-toast', window.sessionStorage.getItem('toast-data'))
 	console.log(window.sessionStorage.getItem('current-toast'))
 
@@ -132,7 +116,7 @@ function showMusicToast() {
 //If document has not been interacted with
 if (navigator.userActivation.hasBeenActive === false && window.sessionStorage.getItem('play-music') === "true") {
 	console.log(window.sessionStorage.getItem('current-toast'))
-	document.addEventListener("click", redoMusicToast) //maybe change this later, just used for testing currently unless I like it
+	document.addEventListener("click", redoMusicToast)
 
 	const toastImg = document.body.appendChild(document.createElement("img"))
 	toastImg.src = "./assets/exclam.png"
@@ -159,5 +143,11 @@ function redoMusicToast() {
 		const audioState = currentAudio.currentTime
 		window.sessionStorage.setItem('music-state', audioState) //...maybe change this later?
 		window.sessionStorage.setItem('play-music', true)
+		let songTime = window.sessionStorage.getItem('music-state')
+	
+		currentAudio.currentTime = songTime
+		currentAudio.play()
+		currentAudio.loop = true
+		musicPlayed = true
 		document.removeEventListener("click", redoMusicToast)
 }
