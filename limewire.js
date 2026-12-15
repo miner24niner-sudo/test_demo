@@ -17,7 +17,6 @@
 ////MUSIC PLAYBACK LOGIC
 
 let musicPlayed = false
-refreshPage = false
 
 console.log(navigator.userActivation.hasBeenActive)
 console.log("page loaded")

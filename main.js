@@ -1,5 +1,4 @@
 const button = document.querySelector("button")
-let refreshPage = true
 
 if (button !== null) {
 window.sessionStorage.setItem('current-audio', "./snd/scourge.mp3") 
