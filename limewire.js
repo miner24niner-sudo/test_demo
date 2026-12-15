@@ -10,15 +10,17 @@
 //////toast-data: Set to the toast you want to show up when playing music
 //////music-state and current-toast: Ignore, limewire.js will deal with this automatically. If not, there's a serious problem.
 
-//ok so it seems that there are even MORE bugs to setting stuff! I'll write them here so I can deal with them later
-//Setting currentTime to 0 in main.js no longer works. Oh the irony.
-//sessionStorage variables are very particular about when they can be set. No idea what those specifications are.
+//NOTE: sessionStorage variables are very particular about when they can be set. No idea what those specifications are. github.com/miner24niner-sudo/test_demo/issues/2)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 ////MUSIC PLAYBACK LOGIC
 
 let musicPlayed = false
+refreshPage = false
+
+console.log(navigator.userActivation.hasBeenActive)
+console.log("page loaded")
 
 if (window.sessionStorage.getItem('play-music') === null) {
 	window.sessionStorage.setItem('play-music', false)
@@ -44,14 +46,14 @@ document.addEventListener("click", (event) => {
 	}
 });
 
-if (sessionStorage.getItem('play-music') === "true" && musicPlayed === false) {
+if (sessionStorage.getItem('play-music') === "true") {
 	let songTime = window.sessionStorage.getItem('music-state')
 	console.log(window.sessionStorage.getItem('current-audio'))
 
 	currentAudio.currentTime = songTime
 	currentAudio.play()
 	currentAudio.loop = true
- musicPlayed = true
+	musicPlayed = true
 }
 
 //Save the time of the song when window is about to be unloaded so it can be accessed and used
@@ -115,26 +117,28 @@ function showMusicToast() {
 
 //If document has not been interacted with
 if (navigator.userActivation.hasBeenActive === false && window.sessionStorage.getItem('play-music') === "true") {
-	console.log(window.sessionStorage.getItem('current-toast'))
-	document.addEventListener("click", redoMusicToast)
+	if (navigator.userAgent.indexOf("Chrome") != -1) {
+		console.log(window.sessionStorage.getItem('current-toast'))
+		document.addEventListener("click", redoMusicToast)
 
-	const toastImg = document.body.appendChild(document.createElement("img"))
-	toastImg.src = "./assets/exclam.png"
-	toastImg.classList.add("toast")
+		const toastImg = document.body.appendChild(document.createElement("img"))
+		toastImg.src = "./assets/exclam.png"
+		toastImg.classList.add("toast")
 
-	const toastText = document.body.appendChild(document.createElement("p"))
-	toastText.classList.add("toast-text")
-	toastText.textContent = window.sessionStorage.getItem('current-toast')
+		const toastText = document.body.appendChild(document.createElement("p"))
+		toastText.classList.add("toast-text")
+		toastText.textContent = window.sessionStorage.getItem('current-toast')
 
-	toastImg.addEventListener("animationend", removeToastImg)
-	function removeToastImg() {
-		toastImg.remove();
+		toastImg.addEventListener("animationend", removeToastImg)
+		function removeToastImg() {
+			toastImg.remove();
+		}
+
+		toastText.addEventListener("animationend", removeToastText)
+		function removeToastText() {
+			toastText.remove();
 	}
-
-	toastText.addEventListener("animationend", removeToastText)
-	function removeToastText() {
-		toastText.remove();
-	}
+}
 
 }
 }
