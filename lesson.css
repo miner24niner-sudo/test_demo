@@ -6,8 +6,7 @@
 
 body {
 	background-color:whitesmoke;
-	/*overflow:hidden;*/
-	scrollbar-color:orangered yellow;
+	overflow:hidden;
 }
 
 textarea {

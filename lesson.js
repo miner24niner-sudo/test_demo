@@ -184,6 +184,8 @@ function discoverQuestion(questionArray, answerArray, tooltipArray, displayedAns
 		console.log(num)
 		console.log(incorrectQuestions)
 
+		let straightShotXP = 0
+
 		if (straightShotXP !== 0) {
 			straightShotXP = correctQuestions.length
 		}
