@@ -33,29 +33,6 @@ let chickenNumber = 1
 let extraQuestionNodes = ""
 let questionNum = 1
 
-//Limewire Music Player
-if ((musicState !== null) && (musicState !== "0.001")) {
-	const audioData = window.sessionStorage.getItem('music-state');
-	const currentSong = new Audio(window.sessionStorage.getItem('current-audio'))
-
-	currentSong.addEventListener("loadedmetadata", () => {
-		if (currentSong && audioData) {
-		currentSong.currentTime = audioData
-		console.log(currentSong.currentTime)
-	}
-		currentSong.play()
-	})
-	console.log(audioData)
-	console.log(currentSong)
-	console.log(window.sessionStorage.getItem("current-audio"))
-
-	// if (currentSong && audioData) {
-	// currentSong.currentTime = audioData
-	// console.log(currentSong.currentTime)
-	// currentSong.play()
-	// }
-}
-
 //Changes the butons depending on which language is selected (>75 = Spanish, <=75 = Latin)
 if (chickenNumber > 75) {
 	accentButtons[5].style.display = "inline"
@@ -222,7 +199,7 @@ function discoverQuestion(questionArray, answerArray, tooltipArray, displayedAns
 		extraQuestionNodes[i].addEventListener("mouseout", (event) => {
 			extraQuestionNodes[inc].classList.remove("add-tooltip")
 			tooltipArea.style.border = ""
-			tooltipArea.style.height = "0"
+			tooltipArea.style.height = "5vh"
 			tooltipContent.textContent = ""
 		})
 	}
@@ -368,7 +345,7 @@ currentQuestion.addEventListener("mouseover", (event) => {
 currentQuestion.addEventListener("mouseout", (event) => {
 	currentQuestion.classList.remove("add-tooltip")
 	tooltipArea.style.border = ""
-	tooltipArea.style.height = "0"
+	tooltipArea.style.height = "5vh"
 	tooltipContent.textContent = ""
 });
 
