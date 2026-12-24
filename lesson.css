@@ -59,12 +59,16 @@ textarea {
 	align-items:center;
 }
 
+.current-question-box {
+	margin-bottom:1vh;
+}
+
 .tooltip-box {
 	position:relative;
 	background-color:whitesmoke;
 	margin-top:1vh;
 	margin-bottom:1vh;
-	height:0;
+	height:5vh;
 	z-index:1;
 	display:block;
 }
