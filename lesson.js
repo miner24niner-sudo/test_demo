@@ -18,12 +18,12 @@ const replaceableCharacters = /[-();:'",./?&*]/g //if any of these characters ar
 
 const correctNoise = new Audio('./snd/correctnoise.mp3')
 const incorrectNoise = new Audio('./snd/incorrectnoise.mp3')
-const musicState = window.sessionStorage.getItem('music-state');
 
 
 //global variables.... some of these should get turned into non-global variables... maybe check if Ruby on Rails can fix this issue? (basically all of them except for EQN & answerChecked)
 let answerChecked = false
 let answerCorrect = true
+let isShiftPressed = false
 let usedQuestions = []
 let incorrectQuestions = []
 let correctQuestions = []
@@ -32,6 +32,7 @@ let difficultyLevel = 1
 let chickenNumber = 1
 let extraQuestionNodes = ""
 let questionNum = 1
+let straightShotXP = 0
 
 //Changes the butons depending on which language is selected (>75 = Spanish, <=75 = Latin)
 if (chickenNumber > 75) {
@@ -160,8 +161,6 @@ function discoverQuestion(questionArray, answerArray, tooltipArray, displayedAns
 		incorrectQuestions.shift(0)
 		console.log(num)
 		console.log(incorrectQuestions)
-
-		let straightShotXP = 0
 
 		if (straightShotXP !== 0) {
 			straightShotXP = correctQuestions.length
@@ -308,6 +307,17 @@ function checkAnswer() {
 					} else {
 						functionForCorrectAnswer()
 					}
+					if (currentAnswer[i].includes("á") || currentAnswer[i].includes("é") || currentAnswer[i].includes("í") || currentAnswer[i].includes("ó") || currentAnswer[i].includes("ú") || currentAnswer[i].includes("ñ")) {
+						accentBonus += 1
+						console.log(accentBonus)
+
+						confirmButton.textContent = "Continue"
+						answerChecked = true
+						functionForCorrectAnswer()
+						return;
+					} else {
+						functionForCorrectAnswer()
+					}
 
 				confirmButton.textContent = "Continue"
 				answerChecked = true
@@ -335,6 +345,34 @@ confirmButton.addEventListener("click", (event) => {
 }
 });
 
+window.addEventListener("keydown", (event) => {
+	let key = event.key	
+	// console.log(key)
+
+	if (key === "Shift") {
+		isShiftPressed = true
+	}
+
+	if (key === "Enter" && isShiftPressed === false) {
+	if (answerChecked === false) {
+	event.preventDefault();
+	checkAnswer();
+}	else { 
+	event.preventDefault();
+	questionNum += 1
+	loadQuestionBank();
+}
+}
+});
+
+window.addEventListener("keyup", (event) => {
+	let key = event.key
+
+	if (key === "Shift") {
+		isShiftPressed = false
+	}
+})
+
 currentQuestion.addEventListener("mouseover", (event) => {
 	currentQuestion.classList.add("add-tooltip")
 	tooltipArea.style.border = "1px dotted black"
@@ -351,7 +389,7 @@ currentQuestion.addEventListener("mouseout", (event) => {
 
 for (i = 0; i < accentButtons.length - 1; i++) {
 	let inc = i
-	console.log(accentButtons[inc].textContent)
+	// console.log(accentButtons[inc].textContent)
 	accentButtons[inc].addEventListener("mousedown", (event) => {
 		event.preventDefault();
 		textArea.value += accentButtons[inc].textContent
